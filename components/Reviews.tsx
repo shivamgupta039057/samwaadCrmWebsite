@@ -1,156 +1,172 @@
 "use client";
 
-import { useState, type FormEvent } from "react";
-import { products, contact } from "./catalog";
-import { Icon } from "./Icon";
+import { useState, useSyncExternalStore } from "react";
+import styles from "./Reviews.module.css";
 
-// Publish only reviews for which the team has permission to show the attribution.
-const approvedReviews: { name: string; role: string; rating: number; review: string }[] = [];
-const words = ["Choose a rating", "Poor", "Fair", "Good", "Very good", "Excellent"];
-function Star({ filled }: { filled: boolean }) {
-  return (
-    <svg viewBox="0 0 24 24" width="31" height="31" aria-hidden="true">
-      <path
-        d="M12 2.3l3.1 6.2 6.8 1-5 4.9 1.2 6.9-6.1-3.25-6.1 3.25 1.2-6.9-5-4.9 6.8-1z"
-        stroke={filled ? "#d99000" : "#91a1b4"}
-        strokeWidth="1.45"
-        strokeLinejoin="round"
-        fill={filled ? "#ffbb35" : "#f5f8fc"}
-      />
-    </svg>
-  );
+type Review = {
+  name: string;
+  role: string;
+  quote: string;
+  rating: number;
+  photo?: string;
+  video?: string;
+};
+
+// Add consented customer stories here. Samples disappear once a story is added.
+const approvedReviews: Review[] = [];
+const samples: Review[] = [
+  {
+    name: "Nisha Rao",
+    role: "Admissions counsellor",
+    quote:
+      "When a student asks for a callback on WhatsApp, I can see it in my call list.",
+    rating: 5,
+  },
+  {
+    name: "Arjun Mehta",
+    role: "Counselling team lead",
+    quote:
+      "I can see who’s following up on each Facebook enquiry before our morning meeting.",
+    rating: 5,
+  },
+  {
+    name: "Karan Shah",
+    role: "NEET counsellor",
+    quote:
+      "I can compare closing ranks across rounds while the family is on the call.",
+    rating: 5,
+  },
+  {
+    name: "Meera Iyer",
+    role: "Admissions coordinator",
+    quote:
+      "We review the order of college choices together before filling them in.",
+    rating: 5,
+  },
+];
+const preview = !approvedReviews.length;
+const reviews = preview ? samples : approvedReviews;
+const compact = () => window.matchMedia("(max-width: 960px)");
+function subscribe(update: () => void) {
+  const query = compact();
+  query.addEventListener("change", update);
+  return () => query.removeEventListener("change", update);
 }
+
 export default function Reviews() {
-  const [rating, rate] = useState(0);
-  const [hover, point] = useState(0);
-  const [product, choose] = useState<string>(products[0].name);
-  const [comment, write] = useState("");
-  const [preview, show] = useState(false);
-  const [copied, copy] = useState(false);
-  const [note, setNote] = useState("");
-  const draft = [product, rating + " out of 5 stars", "", comment.trim()].join("\n");
-  function prepare(e: FormEvent) {
-    e.preventDefault();
-    if (rating && comment.trim()) {
-      show(true);
-      copy(false);
-      setNote("");
-    }
-  }
+  const single = useSyncExternalStore(
+    subscribe,
+    () => compact().matches,
+    () => false,
+  );
+  const [index, setIndex] = useState(0);
+  const size = single ? 1 : 2;
+  const pages = Math.ceil(reviews.length / size);
+  const page = Math.floor(index / size);
+  const start = page * size;
+  const go = (n: number) => setIndex(((n + pages) % pages) * size);
   return (
-    <section className="reviews-area" id="reviews">
-      <div className="shell detail-split">
-        <div className="detail-copy">
-          <span className="overline">Product reviews</span>
-          <h2>How did Samvaad work for your team?</h2>
-          <p>
-            Tell us about a follow-up, a college comparison or a choice list you worked on. What helped, and
-            what could we improve?
-          </p>
-          <p className="review-note">
-            <Icon name="mail" size={20} />
-            Your review goes to the Samvaad team. We’ll ask before publishing it.
-          </p>
-          {approvedReviews.map((item) => (
-            <figure className="approved-review" key={item.name}>
-              <div aria-label={item.rating + " out of 5"}>
-                {[1, 2, 3, 4, 5].map((n) => (
-                  <Star key={n} filled={n <= item.rating} />
-                ))}
-              </div>
-              <blockquote>{item.review}</blockquote>
-              <figcaption>
-                {item.name} · {item.role}
-              </figcaption>
-            </figure>
+    <section
+      id="reviews"
+      aria-labelledby="testimonial-heading"
+      aria-roledescription="carousel"
+      className={styles.panel}
+    >
+      <h2 id="testimonial-heading">Testimonials</h2>
+      <p>
+        {preview
+          ? "Sample reviews with illustrative portraits"
+          : "What our users say"}
+      </p>
+      <div className={styles.track}>
+        {pages > 1 && (
+          <button
+            className={styles.arrow}
+            aria-label="Previous testimonials"
+            onClick={() => go(page - 1)}
+          >
+            ‹
+          </button>
+        )}
+        <div className={styles.cards} aria-live="polite" aria-atomic="true">
+          {reviews
+            .slice(start, start + size)
+            .map(({ name, role, quote, rating, photo, video }, i) => {
+              const position = [
+                "left top",
+                "right top",
+                "left bottom",
+                "right bottom",
+              ][start + i];
+              const portrait = (
+                <span
+                  aria-hidden="true"
+                  className={styles.photo}
+                  style={
+                    preview
+                      ? { backgroundPosition: position }
+                      : {
+                          backgroundImage: photo
+                            ? 'url("' + photo + '")'
+                            : "none",
+                          backgroundSize: "cover",
+                        }
+                  }
+                >
+                  {!preview && !photo && name.charAt(0)}
+                </span>
+              );
+              return (
+                <figure key={name}>
+                  {video ? (
+                    <a
+                      href={video}
+                      aria-label={"Watch " + name + "’s testimonial"}
+                    >
+                      {portrait}
+                      <span className={styles.play}>▶</span>
+                    </a>
+                  ) : (
+                    portrait
+                  )}
+                  <blockquote>“{quote}”</blockquote>
+                  <figcaption>
+                    <strong>{name}</strong>
+                    {role}
+                    <span
+                      role="img"
+                      aria-label={rating + " out of 5 stars"}
+                      className={styles.stars}
+                    >
+                      {"★".repeat(rating)}
+                    </span>
+                  </figcaption>
+                </figure>
+              );
+            })}
+        </div>
+        {pages > 1 && (
+          <button
+            className={styles.arrow}
+            aria-label="Next testimonials"
+            onClick={() => go(page + 1)}
+          >
+            ›
+          </button>
+        )}
+      </div>
+      {pages > 1 && (
+        <div className={styles.dots}>
+          {Array.from({ length: pages }, (_, n) => (
+            <button
+              key={n}
+              aria-label={"Show testimonial page " + (n + 1)}
+              aria-current={page === n ? "page" : undefined}
+              onClick={() => go(n)}
+            />
           ))}
         </div>
-        <form className="product-window rating-form" onSubmit={prepare}>
-          <h3>{preview ? "Review your feedback" : "Write a review"}</h3>
-          {preview ? (
-            <>
-              <p className="review-draft">{draft}</p>
-              <p>Send your review to {contact} from your email app.</p>
-              <a
-                className="button primary"
-                href={
-                  "mailto:" +
-                  contact +
-                  "?subject=" +
-                  encodeURIComponent("Product review — " + product) +
-                  "&body=" +
-                  encodeURIComponent(draft)
-                }
-              >
-                Open email app
-              </a>
-              <div className="review-actions">
-                <button type="button" onClick={() => show(false)}>
-                  Edit review
-                </button>
-                <button
-                  type="button"
-                  onClick={async () => {
-                    try {
-                      await navigator.clipboard.writeText(draft);
-                      copy(true);
-                    } catch {
-                      setNote("Select the text above to copy your review.");
-                    }
-                  }}
-                >
-                  <Icon name="copy" size={16} />
-                  {copied ? "Copied" : "Copy review"}
-                </button>
-              </div>
-              <span role="status">{note}</span>
-            </>
-          ) : (
-            <>
-              <label>
-                Product
-                <select value={product} onChange={(e) => choose(e.target.value)}>
-                  {products.map((p) => (
-                    <option key={p.id}>{p.name}</option>
-                  ))}
-                </select>
-              </label>
-              <fieldset>
-                <legend>Your rating</legend>
-                <div className="rating-stars" onMouseLeave={() => point(0)}>
-                  {[1, 2, 3, 4, 5].map((n) => (
-                    <button
-                      key={n}
-                      type="button"
-                      onClick={() => rate(n)}
-                      aria-pressed={rating === n}
-                      aria-label={n + (n === 1 ? " star" : " stars")}
-                      onMouseEnter={() => point(n)}
-                    >
-                      <Star filled={n <= (hover || rating)} />
-                    </button>
-                  ))}
-                  <span aria-live="polite">{words[hover || rating]}</span>
-                </div>
-              </fieldset>
-              <label>
-                Your review
-                <textarea
-                  value={comment}
-                  onChange={(e) => write(e.target.value)}
-                  placeholder="Share your experience without including student details."
-                  required
-                  maxLength={600}
-                  rows={3}
-                />
-              </label>
-              <button type="submit" className="button primary" disabled={!rating || !comment.trim()}>
-                Preview review
-              </button>
-            </>
-          )}
-        </form>
-      </div>
+      )}
     </section>
   );
 }

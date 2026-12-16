@@ -207,6 +207,7 @@ function EnquiryDialog({ request, close }: { request: Enquiry; close: () => void
 
 function Header() {
   const path = usePathname();
+  const demo = useEnquiry();
   const [dropdown, setDropdown] = useState(false);
   const [mobile, setMobile] = useState(false);
   const header = useRef<HTMLElement>(null);
@@ -239,7 +240,7 @@ function Header() {
     };
   }, []);
   return (
-    <header className="site-header" ref={header}>
+    <header className={"site-header" + (path === "/" ? " banner-header" : "")} ref={header}>
       <div className="shell nav-row">
         <a href="/#main" onClick={hide} aria-label="SamvaadCRM home">
           <Brand />
@@ -292,9 +293,30 @@ function Header() {
           <a href="/faqs/" className={path.startsWith("/faqs") ? "active" : ""} onClick={hide}>
             FAQs
           </a>
+          {path === "/" && !signedIn && (
+            <>
+              <a className="compact-access" href="/login/" onClick={hide}>
+                Log in
+              </a>
+              <a className="compact-access" href="/signup/" onClick={hide}>
+                Sign up
+              </a>
+            </>
+          )}
         </nav>
         <div className="nav-actions">
-          {signedIn ? (
+          {path === "/" && !signedIn ? (
+            <button
+              className="button primary book-top"
+              onClick={() => {
+                hide();
+                demo({ kind: "demo" });
+              }}
+            >
+              <Icon name="calendar" size={17} />
+              Book a free demo
+            </button>
+          ) : signedIn ? (
             <a href="/account/" className="button primary" onClick={hide}>
               My account
             </a>
@@ -352,6 +374,8 @@ function Footer() {
             <Link href="/pricing/">Pricing</Link>
             <a href="/faqs/">FAQs</a>
             <a href="/#reviews">Reviews</a>
+            <a href="/login/">Log in</a>
+            <a href="/signup/">Sign up</a>
           </div>
           <div>
             <h3>Contact</h3>

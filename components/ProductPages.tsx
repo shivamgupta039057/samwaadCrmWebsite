@@ -241,7 +241,7 @@ export function CrmPage() {
           ]}
         />
       </section>
-      <section className="detail-tint">
+      <section className="detail-tint" id="whatsapp">
         <div className="shell detail-split flip">
           <div className="detail-copy">
             <span className="overline">Workflow automation</span>

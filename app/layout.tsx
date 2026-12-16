@@ -9,6 +9,7 @@ import "./faq.css";
 import "./explorer.css";
 import "./expanded.css";
 import "./account.css";
+import "./banner.css";
 
 const geist = localFont({ src: "./Geist.woff2", weight: "100 900", display: "swap" });
 
