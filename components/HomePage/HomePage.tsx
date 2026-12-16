@@ -288,7 +288,8 @@ function ProductArt({ study, index }: { study: boolean; index: number }) {
     </div>
   );
 }
-function Feature({ story }: { story: Story }) {
+function Feature({ story, detail = false }: { story: Story; detail?: boolean }) {
+  const enquire = useEnquiry();
   const [active, set] = useState(0);
   const [, title, ...points] = story.features[active];
   const id: ProductId = story.id;
@@ -324,21 +325,32 @@ function Feature({ story }: { story: Story }) {
                 </li>
               ))}
             </ul>
-            <a className="button primary" href={"/" + id + (story.type === "chat" ? "/#whatsapp" : "/")}>
-              {story.type === "chat"
-                ? "Explore CRM automation"
-                : id === "crm"
-                  ? "Explore Samvaad CRM"
-                  : id === "software"
-                    ? "Explore counselling software"
-                    : "Explore choice filling"}
-            </a>
+            {detail ? (
+              <button className="button primary" onClick={() => enquire({ kind: "demo", ids: [id] })}>
+                Book a free demo
+              </button>
+            ) : (
+              <a className="button primary" href={"/" + id + (story.type === "chat" ? "/#whatsapp" : "/")}>
+                {story.type === "chat"
+                  ? "Explore CRM automation"
+                  : id === "crm"
+                    ? "Explore Samvaad CRM"
+                    : id === "software"
+                      ? "Explore counselling software"
+                      : "Explore choice filling"}
+              </a>
+            )}
           </div>
         </div>
       </div>
     </section>
   );
 }
+export function ProductFeature({ type }: { type: Story["type"] }) {
+  const story = stories.find((item) => item.type === type)!;
+  return <Feature story={story} detail />;
+}
+
 function LeadCapture() {
   const enquire = useEnquiry();
   return (

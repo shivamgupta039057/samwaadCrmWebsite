@@ -163,20 +163,24 @@ function QuestionList({ items }: { items: Question[] }) {
   );
 }
 
-export function HomeFAQ() {
+export function HomeFAQ({ product }: { product?: import("./catalog").ProductId } = {}) {
   return (
     <section className="faq shell" id="faq" aria-labelledby="home-faq-title">
       <h2 id="home-faq-title">Frequently asked questions</h2>
       <QuestionList
-        items={topics.flatMap(({ items }) =>
-          items.filter(
-            (item) =>
-              item.featured ||
-              item.title === "Can I use just one product?" ||
-              item.title === "Can a WhatsApp reply trigger a follow-up?" ||
-              item.title === "How can I track students through a counselling round?",
-          ),
-        )}
+        items={
+          product
+            ? topics.filter((t) => t.id === product).flatMap((t) => t.items)
+            : topics.flatMap(({ items }) =>
+                items.filter(
+                  (item) =>
+                    item.featured ||
+                    item.title === "Can I use just one product?" ||
+                    item.title === "Can a WhatsApp reply trigger a follow-up?" ||
+                    item.title === "How can I track students through a counselling round?",
+                ),
+              )
+        }
       />
       <Link href="/faqs/" className="text-link">
         View all FAQs

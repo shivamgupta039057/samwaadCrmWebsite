@@ -8,6 +8,77 @@ import { Icon, type IconName } from "./Icon";
 import { Workflow, Extension } from "./HomePage/ProductTour";
 import { CollegeExplorer, RankComparison } from "./CollegeExplorer";
 
+import { ProductFeature } from "./HomePage/HomePage";
+import { HomeFAQ } from "./FAQ";
+import Reviews from "./Reviews";
+import styles from "./ProductPages.module.css";
+
+const intros = {
+  crm: [
+    "Manage student calls and",
+    "WhatsApp follow-ups",
+    "Bring Facebook, Meta Ads, Google Sheets and WhatsApp enquiries into one list. Assign a counsellor and plan the next call.",
+  ],
+  software: [
+    "Plan each round of",
+    "NEET counselling",
+    "Compare colleges, fees and historical cutoffs. Build a shortlist with each student and track what they need to do next.",
+  ],
+  extension: [
+    "Turn a spreadsheet into",
+    "ordered MCC choices",
+    "Preview the student’s preferences, fill choices in the approved order and review every entry before the candidate locks the list.",
+  ],
+};
+
+function ProductHero({ id }: { id: ProductId }) {
+  const [title, accent, description] = intros[id];
+  const name = products.find((item) => item.id === id)!.name;
+  return (
+    <section className={styles.hero}>
+      <div className={"shell " + styles.layout}>
+        <div>
+          <span className={styles.eyebrow}>{name}</span>
+          <h1>
+            {title} <span>{accent}</span>
+          </h1>
+          <p>{description}</p>
+          <Actions id={id} />
+        </div>
+        <video
+          aria-label={name + " walkthrough with sample data, no audio"}
+          controls
+          playsInline
+          preload="none"
+          width="1080"
+          height="720"
+          poster={"/tours/" + id + ".webp"}
+          src={"/tours/" + id + ".mp4"}
+        />
+      </div>
+    </section>
+  );
+}
+
+function ProductClose({ id }: { id: ProductId }) {
+  const enquire = useEnquiry();
+  return (
+    <>
+      <Reviews />
+      <HomeFAQ product={id} />
+      <section className="last-demo">
+        <div className="shell">
+          <h2>See {products.find((p) => p.id === id)?.name} in action</h2>
+          <button className="button primary" onClick={() => enquire({ kind: "demo", ids: [id] })}>
+            <Icon name="calendar" size={19} />
+            Book a free demo
+          </button>
+        </div>
+      </section>
+    </>
+  );
+}
+
 function Actions({ id }: { id: ProductId }) {
   const show = useEnquiry();
   return (
@@ -195,86 +266,65 @@ function Details({ items }: { items: Detail[] }) {
 
 export function CrmPage() {
   return (
-    <main id="main" className="crm-detail">
-      <section className="lead-hero">
-        <div className="shell detail-split">
+    <main id="main" className="crm-detail sam-home">
+      <ProductHero id="crm" />
+      <ProductFeature type="calls" />
+      <ProductFeature type="chat" />
+      <section className="shell detail-space detail-split">
+        <div className="detail-copy">
+          <span className="overline">Lead management</span>
+          <h2>Give every enquiry an owner</h2>
+          <p>
+            Pick a student in the sample workspace. Check the source, assign a counsellor and mark the lead as
+            contacted after a call.
+          </p>
+          <a href="/integrations/" className="text-link">
+            Explore CRM integrations
+          </a>
+        </div>
+        <LeadDesk />
+      </section>
+      <Automation />
+      <ProductClose id="crm" />
+    </main>
+  );
+}
+function Automation() {
+  const [tab, setTab] = useState(0);
+  return (
+    <section className="banner-story chat">
+      <div className="shell">
+        <div className="section-intro">
+          <h2>Turn a reply into a follow-up</h2>
+          <p>Try a workflow or choose a callback time in the sample conversation.</p>
+        </div>
+        <div className="banner-tabs" role="group" aria-label="Automation preview">
+          {["Workflow", "Callback request"].map((label, i) => (
+            <button key={label} aria-pressed={tab === i} onClick={() => setTab(i)}>
+              {label}
+            </button>
+          ))}
+        </div>
+        <div className="detail-split flip">
           <div className="detail-copy">
-            <span className="overline">Samvaad CRM</span>
-            <h1>
-              Give every student enquiry <span>a next step.</span>
-            </h1>
+            <h3 className={styles.subtitle}>{tab ? "Let the student pick a time" : "Set the next action"}</h3>
             <p>
-              Bring leads from WhatsApp, Meta, Facebook and Google Sheets into one list. Assign a counsellor
-              and keep the next call in view.
+              {tab
+                ? "A student misses a call during class. Send a WhatsApp message so they can ask for a callback today or tomorrow."
+                : "Choose where the enquiry comes from and what happens next. Assign a counsellor, update the lead or schedule a call."}
             </p>
             <Actions id="crm" />
           </div>
-          <LeadDesk />
+          {tab ? (
+            <ReplyPreview />
+          ) : (
+            <div className="feature-example">
+              <Workflow />
+            </div>
+          )}
         </div>
-      </section>
-      <section className="shell detail-space">
-        <div className="section-intro">
-          <span className="overline">Lead management</span>
-          <h2>Know who’s following up today</h2>
-          <p>
-            A counsellor picking up a lead can see where it came from, who owns it and what needs to happen
-            next.
-          </p>
-        </div>
-        <Details
-          items={[
-            [
-              "filter",
-              "Find the right enquiry",
-              "Search by name, filter by status or assignee, and review leads added during a specific period.",
-            ],
-            [
-              "leads",
-              "Share the workload",
-              "Assign a lead to a teammate or use bulk edit to update a group of enquiries together.",
-            ],
-            [
-              "phone",
-              "Plan the next call",
-              "Schedule a callback, rate the lead and update its status when the conversation moves forward.",
-            ],
-          ]}
-        />
-      </section>
-      <section className="detail-tint" id="whatsapp">
-        <div className="shell detail-split flip">
-          <div className="detail-copy">
-            <span className="overline">Workflow automation</span>
-            <h2>Turn a reply into a follow-up</h2>
-            <p>
-              When a student replies to a WhatsApp template, the team can assign a counsellor, update the lead
-              or schedule a call. Try a source and action in the workflow preview.
-            </p>
-            <a className="text-link" href="/integrations/">
-              Explore CRM integrations
-            </a>
-          </div>
-          <div className="feature-example">
-            <Workflow />
-          </div>
-        </div>
-      </section>
-      <section className="shell detail-space detail-split">
-        <div className="detail-copy">
-          <span className="overline">WhatsApp follow-ups</span>
-          <h2>Pick up a missed conversation</h2>
-          <p>
-            A student misses a call during class. Your team sends a callback option on WhatsApp. When the
-            student responds, a counsellor can follow up at a better time.
-          </p>
-          <a className="text-link" href="/faqs/">
-            Read CRM FAQs
-          </a>
-        </div>
-        <ReplyPreview />
-      </section>
-      <PageEnd id="crm" heading="See a lead move through your CRM" />
-    </main>
+      </div>
+    </section>
   );
 }
 function ReplyPreview() {
@@ -366,9 +416,12 @@ function RoundTracker() {
 
 export function SoftwarePage() {
   return (
-    <main id="main" className="software-detail">
-      <CollegeExplorer hero />
-      <section className="shell research-block">
+    <main id="main" className="software-detail sam-home">
+      <ProductHero id="software" />
+      <ProductFeature type="study" />
+      <CollegeExplorer />
+      <details className={"shell research-block " + styles.more}>
+        <summary>Compare fees, seats and college requirements</summary>
         <div className="section-intro">
           <span className="overline">What you can compare</span>
           <h2>Look beyond the closing rank</h2>
@@ -379,7 +432,7 @@ export function SoftwarePage() {
         </div>
         <Details items={research} />
         <Actions id="software" />
-      </section>
+      </details>
       <RankComparison home={false} />
       <section className="shell detail-space detail-split" id="tracking">
         <div className="detail-copy">
@@ -395,7 +448,7 @@ export function SoftwarePage() {
           <RoundTracker />
         </div>
       </section>
-      <PageEnd id="software" heading="Walk through a counselling round" />
+      <ProductClose id="software" />
     </main>
   );
 }
@@ -428,23 +481,23 @@ export function ChoiceSpotlight() {
 
 export function ExtensionPage() {
   return (
-    <main id="main" className="extension-detail">
-      <section className="choice-hero">
-        <div className="shell detail-split extension">
-          <div className="detail-copy">
-            <span className="overline">Choice Filling Extension</span>
-            <h1>
-              From spreadsheet to <span>MCC choices.</span>
-            </h1>
-            <p>
-              Enter a student’s preferences in the same order as their approved sheet. Try the preview with
-              four sample choices.
-            </p>
-            <Actions id="extension" />
-          </div>
-          <div className="choice-demo">
-            <Extension />
-          </div>
+    <main id="main" className="extension-detail sam-home">
+      <ProductHero id="extension" />
+      <ProductFeature type="choice" />
+      <section className="shell detail-space detail-split">
+        <div className="detail-copy">
+          <span className="overline">Interactive preview</span>
+          <h2>Check the preference order</h2>
+          <p>
+            Try the extension with four sample choices. Compare the college and course in each row with the
+            student’s approved sheet before starting the fill.
+          </p>
+          <a href="#credit-packs" className="text-link">
+            Compare upload packs
+          </a>
+        </div>
+        <div className="choice-demo">
+          <Extension />
         </div>
       </section>
       <section className="shell detail-space">
@@ -500,7 +553,7 @@ export function ExtensionPage() {
           </div>
         </div>
       </section>
-      <PageEnd id="extension" heading="See how to check a choice list" />
+      <ProductClose id="extension" />
     </main>
   );
 }

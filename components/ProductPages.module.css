@@ -1,0 +1,90 @@
+.hero {
+  background:
+    radial-gradient(ellipse at 96% 92%, #0c576c, transparent 52%), linear-gradient(114deg, #071c46, #0b3267);
+  color: white;
+}
+.layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.08fr);
+  align-items: center;
+  gap: 6%;
+  padding-block: clamp(64px, 6vw, 108px);
+}
+.eyebrow {
+  font-size: 0.87rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  font-weight: 650;
+  color: #96ebda;
+}
+.hero h1 {
+  color: white;
+  font-size: clamp(2.7rem, 4.25vw, 4.45rem);
+  font-weight: 700;
+  letter-spacing: -0.055em;
+  line-height: 1.07;
+  margin: 18px 0 22px;
+}
+.hero h1 span {
+  color: #71e4cb;
+}
+.hero p {
+  color: #d6e2f3;
+  font-size: clamp(1rem, 1.3vw, 1.2rem);
+  line-height: 1.65;
+  margin: 0 0 30px;
+}
+.hero video {
+  width: 100%;
+  height: auto;
+  border-radius: 17px;
+  box-shadow: 0 28px 68px #00112d66;
+  background: #eff6fc;
+}
+.hero :global(.button.primary) {
+  background: white;
+  color: var(--navy);
+  border-color: white;
+}
+.hero :global(.button.secondary) {
+  background: transparent;
+  color: white;
+  border-color: #ffffff85;
+}
+.hero :global(.button):hover {
+  color: var(--navy);
+  background: #95f1dc;
+  border-color: #95f1dc;
+}
+.subtitle {
+  font-size: clamp(2rem, 3.2vw, 3.2rem);
+  line-height: 1.1;
+  letter-spacing: -0.05em;
+}
+.more summary {
+  cursor: pointer;
+  padding: 20px;
+  background: #eef6fa;
+  color: var(--navy);
+  font-weight: 650;
+  border-radius: 14px;
+  text-align: center;
+}
+.more[open] summary {
+  margin-bottom: 40px;
+}
+@media (max-width: 900px) {
+  .layout {
+    grid-template-columns: 1fr;
+    gap: 36px;
+    text-align: center;
+    max-width: 660px;
+    padding-block: 48px;
+  }
+  .hero :global(.tour-links) {
+    justify-content: center;
+  }
+  .hero h1 {
+    font-size: clamp(2.3rem, 7.5vw, 3.3rem);
+  }
+}
