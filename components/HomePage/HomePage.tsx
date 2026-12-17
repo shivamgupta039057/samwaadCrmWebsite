@@ -1,4 +1,5 @@
 "use client";
+import styles from "./SoftwarePreview.module.css";
 import Image from "next/image";
 import { Fragment, useState } from "react";
 import { Icon } from "../Icon";
@@ -69,29 +70,36 @@ const stories = [
   {
     id: "software",
     type: "study",
-    heading: "NEET counselling software",
-    intro: "Compare colleges, check past cutoffs and track each round.",
+    heading: "Counselling software",
+    intro: "Manage students, compare colleges and track updates for each counselling round.",
     features: [
       [
-        "College profiles",
-        "Shortlist colleges with the family",
-        "Explore MBBS, BDS, BAMS and NEET PG options.",
-        "Compare fees, stipends, available seats and bond terms.",
-        "Check the location and ownership of each college.",
+        "Student Management",
+        "Manage each student’s profile",
+        "Search by name, student ID, email or phone number.",
+        "Review marks, rank, category and preferred states together.",
+        "Assign a counsellor or contact the student by phone, email or WhatsApp.",
       ],
       [
-        "Cutoffs",
-        "Compare three years of closing ranks",
-        "Filter by state, category, quota and counselling round.",
-        "Review the same course across different years.",
-        "Use historical ranks as guidance. Allotment is never guaranteed.",
+        "College Management",
+        "Find colleges that fit the student’s needs",
+        "Search by college name or state.",
+        "Filter by fees and government or private ownership.",
+        "Compare courses, available seats and past cutoffs.",
       ],
       [
-        "Round tracking",
-        "See who still needs to act",
-        "Check the latest notices for each course and round.",
-        "Track registration, payment and choice filling.",
-        "See which counsellor is responsible for each student.",
+        "Counselling Tracking",
+        "Follow each stage of counselling",
+        "Check registration and document verification dates.",
+        "See which stages are running, closed or yet to start.",
+        "Review seat allotment updates and related documents.",
+      ],
+      [
+        "Notification Tracking",
+        "Keep up with priority notices",
+        "Check dated updates for each counselling round.",
+        "Spot registration notices and choice filling confirmations.",
+        "Open the full list to review earlier announcements.",
       ],
     ],
   },
@@ -99,28 +107,29 @@ const stories = [
     id: "extension",
     type: "choice",
     heading: "MCC Choice Filling Extension",
-    intro: "Move a student’s ordered spreadsheet into the MCC portal.",
+    intro:
+      "Upload an Excel file. The extension finds matching colleges and fills MCC choices in preference order.",
     features: [
       [
-        "Upload",
-        "Start with the approved sheet",
-        "Prepare colleges and courses in the student’s preferred order.",
-        "Upload the spreadsheet in the extension.",
-        "Check the number of choices in the preview.",
+        "Upload Excel",
+        "Upload the student’s preference list",
+        "Choose NEET UG or NEET PG in the extension.",
+        "Upload the Excel or CSV file and check the college and course columns.",
+        "Use the sheet’s row order or set a Priority or Preference column.",
+      ],
+      [
+        "Match colleges",
+        "Check the matches before filling",
+        "Select Preview to match each row with the available MCC choices.",
+        "For PG choices, check the college, degree, branch and quota.",
+        "Review any unmatched rows and correct the file before continuing.",
       ],
       [
         "Auto-fill",
-        "Enter choices in sheet order",
-        "Compare the preview with the student’s original list.",
-        "Start auto-fill on the MCC portal.",
-        "Keep the same preference order from the first row to the last.",
-      ],
-      [
-        "Final review",
-        "Keep the student in control",
-        "Confirm each college and course with the candidate.",
-        "Review the final order together on the portal.",
-        "The candidate decides when to submit and lock the list.",
+        "Fill choices in preference order",
+        "Select Start filling to add the matched choices automatically.",
+        "Compare the filled list with the student’s approved preferences.",
+        "The candidate reviews, saves and locks the final choices on the portal.",
       ],
     ],
   },
@@ -217,75 +226,74 @@ function Phone({ chat, index }: { chat: boolean; index: number }) {
     </div>
   );
 }
-function ProductArt({ study, index }: { study: boolean; index: number }) {
-  const title = study
-    ? ["College profile", "Closing ranks", "Round 1 tracking"][index]
-    : ["Choice list preview", "Auto-fill progress", "Review preferences"][index];
-  const rows = study
-    ? [
-        [
-          ["Course", "MBBS"],
-          ["Seats", "150"],
-          ["Annual fees", "₹58,000"],
-          ["Ownership", "Government"],
-        ],
-        [
-          ["2023", "1,800"],
-          ["2024", "3,500"],
-          ["2025", "4,160"],
-        ],
-        [
-          ["Ananya Rao", "Registered"],
-          ["Dhruv Joshi", "Payment due"],
-          ["Meera Shah", "Choice filling"],
-          ["Isha Sen", "In review"],
-        ],
-      ][index]
-    : [
-        ["Riverbank Medical College", "MBBS"],
-        ["Bluebell Medical College", "MBBS"],
-        ["North Park Medical College", "MBBS"],
-        ["Ashoka Hills Medical College", "MBBS"],
-      ];
+const screens = [
+  ["students", 660, 1478, "Student profiles with ranks, preferred states and counsellor assignment"],
+  ["colleges", 604, 1924, "College directory with recommended colleges, search and filters"],
+  ["rounds", 532, 1488, "Counselling timeline with registration, verification and allotment dates"],
+  ["notifications", 1158, 930, "Priority notifications for registration and choice filling"],
+] as const;
+
+function SoftwarePreview({ index }: { index: number }) {
+  const [name, width, height, alt] = screens[index];
+  const wide = name === "notifications";
   return (
-    <div className={"paper-stage " + (study ? "study" : "choice")} aria-hidden="true">
-      <div className="paper">
-        <div className="paper-title">
-          <Icon
-            name={study ? (["college", "cutoff", "bell"][index] as "college" | "cutoff" | "bell") : "puzzle"}
-          />
-          {title}
-          <small>Sample</small>
-        </div>
-        <strong>
-          {study ? (
-            index === 2 ? (
-              "MBBS · All India quota"
-            ) : (
-              "Riverbank Medical College"
-            )
-          ) : (
-            <>
-              <Image src="/marks/sheets.svg" width={22} height={22} alt="" /> MBBS_choices.xlsx
-            </>
-          )}
-        </strong>
-        {rows.map(([k, v], i) => (
-          <div key={k} className="paper-line">
-            {!study && <i>{i + 1}</i>}
-            {k}
-            {study && index === 1 && <span style={{ width: [23, 42, 56][i] + "%" }} />}
-            <b>{v}</b>
-            {!study && index > 0 && (index === 2 || i < 3) && <Icon name="checkCircle" size={16} />}
-          </div>
-        ))}
-        <div className="paper-foot">
-          {study
-            ? ["Jaipur · Rajasthan", "General · Round 1", "4 students"][index]
-            : ["4 choices ready to check", "3 of 4 choices entered", "4 choices ready for review"][index]}
-        </div>
+    <div className={styles.stage}>
+      <div
+        className={styles[name]}
+        tabIndex={wide ? undefined : 0}
+        role="group"
+        aria-label={wide ? alt : alt + " — scroll for more"}
+      >
+        <Image
+          src={"/software-preview/" + name + ".png"}
+          width={width}
+          height={height}
+          alt={alt}
+          draggable={false}
+          unoptimized
+        />
       </div>
+      {name === "rounds" && (
+        <Image
+          className={styles.timeline}
+          src="/software-preview/timeline.png"
+          width={592}
+          height={592}
+          alt="Overview of closed, running and upcoming stages"
+          draggable={false}
+          unoptimized
+        />
+      )}
     </div>
+  );
+}
+const choiceScreens = [
+  ["upload", 854, 898, "MCC Choice Helper file upload with sheet, college and course columns"],
+  ["matches", 854, 708, "Preview report showing the colleges and courses matched to Excel rows"],
+  [
+    "autofill",
+    1706,
+    1500,
+    "Filled choices on the practice portal with college, course, quota and preference number",
+  ],
+] as const;
+
+function ChoiceArt({ index }: { index: number }) {
+  const [name, width, height, alt] = choiceScreens[index];
+  return (
+    <figure className={styles.choiceScreen}>
+      <Image
+        className={name === "upload" ? styles.upload : undefined}
+        key={name}
+        src={"/choice-preview/" + name + ".png"}
+        width={width}
+        height={height}
+        alt={alt}
+        draggable={false}
+        unoptimized
+      />
+      <figcaption>Extension demo · Practice data</figcaption>
+    </figure>
   );
 }
 function Feature({ story, detail = false }: { story: Story; detail?: boolean }) {
@@ -300,7 +308,11 @@ function Feature({ story, detail = false }: { story: Story; detail?: boolean }) 
           <h2>{story.heading}</h2>
           <p>{story.intro}</p>
         </div>
-        <div className="banner-tabs" role="group" aria-label={story.heading}>
+        <div
+          className={story.type === "study" ? "banner-tabs " + styles.tabs : "banner-tabs"}
+          role="group"
+          aria-label={story.heading}
+        >
           {story.features.map(([label], i) => (
             <button key={label} aria-pressed={active === i} onClick={() => set(i)}>
               {label}
@@ -311,8 +323,10 @@ function Feature({ story, detail = false }: { story: Story; detail?: boolean }) 
           <div className="story-art">
             {id === "crm" ? (
               <Phone chat={story.type === "chat"} index={active} />
+            ) : id === "software" ? (
+              <SoftwarePreview key={active} index={active} />
             ) : (
-              <ProductArt study={id === "software"} index={active} />
+              <ChoiceArt index={active} />
             )}
           </div>
           <div className="story-text" aria-live="polite">

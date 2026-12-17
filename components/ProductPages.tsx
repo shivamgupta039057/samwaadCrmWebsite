@@ -6,7 +6,7 @@ import { products, packs, sources, type ProductId } from "./catalog";
 import { useEnquiry } from "./SiteShell";
 import { Icon, type IconName } from "./Icon";
 import { Workflow, Extension } from "./HomePage/ProductTour";
-import { CollegeExplorer, RankComparison } from "./CollegeExplorer";
+import { RankComparison } from "./CollegeExplorer";
 
 import { ProductFeature } from "./HomePage/HomePage";
 import { HomeFAQ } from "./FAQ";
@@ -414,12 +414,77 @@ function RoundTracker() {
   );
 }
 
+const collegeListings = [
+  { course: "MBBS", file: "mbbs", width: 3582, height: 2060 },
+  { course: "BAMS", file: "bams", width: 3000, height: 1938 },
+  { course: "BDS", file: "bds", width: 3006, height: 1934 },
+  { course: "NEET PG", file: "neet-pg", width: 2990, height: 1932 },
+];
+
+function CollegeListings() {
+  const [active, setActive] = useState(collegeListings[0]);
+  return (
+    <section
+      className={"ce-section " + styles.directory}
+      id="college-explorer"
+      aria-labelledby="shortlist-title"
+    >
+      <div className="shell">
+        <div className="section-intro">
+          <span className="overline">College management</span>
+          <h2 id="shortlist-title">Build a college shortlist for each student</h2>
+          <p>
+            Choose a course to see how the software lists colleges by state, quota, annual fees and ownership.
+          </p>
+        </div>
+        <div className="ce-courses" role="group" aria-label="College listing by course">
+          {collegeListings.map((item) => (
+            <button
+              type="button"
+              key={item.file}
+              aria-pressed={active === item}
+              onClick={() => setActive(item)}
+            >
+              {item.course}
+            </button>
+          ))}
+        </div>
+        <p className={styles.scrollHint}>Scroll sideways to see all columns.</p>
+        <div aria-live="polite">
+          <div
+            key={active.file}
+            className={styles.viewport}
+            tabIndex={0}
+            role="region"
+            aria-label={active.course + " college listing preview"}
+          >
+            <div className={styles.frame}>
+              <Image
+                src={"/college-listings/" + active.file + ".png"}
+                width={active.width}
+                height={active.height}
+                alt={
+                  active.course +
+                  " college management screenshot showing search filters, fees, quotas and ownership"
+                }
+                className={active.file === "mbbs" ? styles.dashboard : undefined}
+                draggable={false}
+                unoptimized
+              />
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}
+
 export function SoftwarePage() {
   return (
     <main id="main" className="software-detail sam-home">
       <ProductHero id="software" />
       <ProductFeature type="study" />
-      <CollegeExplorer />
+      <CollegeListings />
       <details className={"shell research-block " + styles.more}>
         <summary>Compare fees, seats and college requirements</summary>
         <div className="section-intro">
