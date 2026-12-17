@@ -1,345 +1,330 @@
 .pricing-page {
-  padding: 65px 0 88px;
-  background: linear-gradient(180deg, #e8f6ff 0, #f5fbff 360px, white 660px);
+  background: var(--subtle);
+  padding: 48px 0 80px;
 }
 .pricing-heading {
-  text-align: center;
+  margin-bottom: 28px;
 }
 .pricing-heading h1 {
-  font-size: clamp(2.75rem, 4.75vw, 4.65rem);
-  font-weight: 680;
-  letter-spacing: -0.06em;
-  line-height: 1.05;
-  margin: 22px auto 18px;
+  font-size: clamp(2rem, 4vw, 2.9rem);
+  letter-spacing: -0.05em;
+  margin-bottom: 8px;
 }
-.pricing-heading h1 span {
-  color: var(--teal);
+.pricing-page p,
+.buy-quote {
+  font-size: 0.9rem;
+  color: var(--body);
+  line-height: 1.55;
 }
 .pricing-heading p {
-  font-size: 1.15rem;
-  text-wrap: balance;
+  font-size: 1rem;
 }
-.plans-heading,
-.plan-summary,
-.pricing-help,
-.plan-features > span,
-.credit-packs label {
-  display: flex;
-  align-items: center;
-  gap: 15px;
-}
-.plans-heading,
-.plan-summary {
-  justify-content: space-between;
-}
-.plans-heading {
-  margin: 54px 0 20px;
-}
-.plans-heading h2,
-.plan-summary h2,
-.credit-packs legend {
-  font-size: 1.55rem;
-  font-weight: 635;
-  letter-spacing: -0.038em;
-}
-.plans-heading button,
-.pricing-help button {
-  font-weight: 600;
-  font-size: 0.965rem;
-  color: var(--deep);
-}
-.plans-heading button:hover {
-  text-decoration: underline;
-  text-underline-offset: 4px;
-}
-.plan-grid,
-.credit-packs > div {
+.buy-layout {
   display: grid;
-  gap: 19px;
-  grid-template-columns: repeat(3, 1fr);
+  grid-template-columns: 1.65fr 1fr;
+  gap: 24px;
+  align-items: start;
 }
-.plan,
-.credit-packs label {
-  border: 1px solid #d2deea;
-  cursor: pointer;
+.buy-products {
+  display: grid;
+  gap: 16px;
+}
+.buy-card {
   background: white;
-  transition:
-    border-color 0.18s,
-    box-shadow 0.18s;
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  padding: clamp(18px, 2vw, 26px);
+  box-shadow: 0 5px 16px #08244905;
 }
-.plan {
-  position: relative;
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  padding: 29px 26px;
-  border-radius: 22px;
-}
-.plan:hover,
-.credit-packs label:hover {
-  border-color: #64a99c;
-  box-shadow: 0 8px 22px #051e4512;
-}
-.plan.selected,
-.credit-packs label.selected {
-  border-color: #00a286;
-  box-shadow:
-    inset 0 0 0 1px #00a286,
-    0 6px 21px #05295209;
-}
-.plan-grid input,
-.credit-packs input {
-  appearance: none;
-  flex: none;
-  margin: 0;
-  cursor: pointer;
-  width: 23px;
-  height: 23px;
-  border: 1.5px solid #aebfd0;
-  border-radius: 7px;
-  background: white;
-}
-.plan-grid input {
-  position: absolute;
-  right: 25px;
-  top: 26px;
-}
-.plan-grid input:checked {
-  background: var(--teal);
+.buy-card.is-added {
   border-color: var(--teal);
 }
-.plan-grid input:checked:after {
-  content: "";
-  display: block;
-  width: 6px;
-  height: 11px;
-  transform: rotate(45deg);
-  margin: 2px auto;
-  border: solid white;
-  border-width: 0 2px 2px 0;
-}
-.plan .icon-tile {
-  width: 50px;
-  height: 50px;
-}
-.plan strong {
-  font-size: clamp(1.24rem, 1.75vw, 1.56rem);
-  letter-spacing: -0.042em;
-  margin: 19px 0 6px;
-  font-weight: 650;
-}
-.plan-sub {
-  font-size: 0.97rem;
-  color: var(--body);
-  letter-spacing: -0.01em;
-}
-.plan-rate {
-  font-size: 1.45rem;
-  font-weight: 650;
-  letter-spacing: -0.035em;
-  margin-block: 23px 20px;
-}
-.plan-rate small {
-  color: var(--body);
-  font-size: 0.9rem;
-  font-weight: 450;
-  letter-spacing: 0;
-}
-.plan-features {
-  width: 100%;
-  display: grid;
+.buy-head,
+.buy-controls,
+.buy-summary-head,
+.buy-total,
+.buy-balance,
+.buy-line,
+.buy-add {
+  display: flex;
+  align-items: center;
   gap: 12px;
-  padding-top: 20px;
-  border-top: 1px solid var(--border);
-  font-size: 0.935rem;
-  color: #30465e;
-  line-height: 1.42;
 }
-.plan-features > span {
-  gap: 9px;
-  align-items: flex-start;
-}
-.plan-features svg {
-  color: var(--teal);
-  margin-top: 2px;
-  stroke-width: 2.35;
-}
-.credit-packs {
-  border: 0;
-  min-width: 0;
-  margin: 42px 0 0;
-}
-.credit-packs p {
-  margin: 7px 0 18px;
-  font-size: 1rem;
-}
-.credit-packs label {
-  padding: 20px 23px;
-  border-radius: 16px;
-}
-.credit-packs label span {
-  display: grid;
-  gap: 3px;
-}
-.credit-packs b {
-  font-weight: 590;
-}
-.credit-packs small {
-  font-size: 0.875rem;
-  color: var(--body);
-}
-.credit-packs strong {
-  font-size: 1.38rem;
-  font-weight: 650;
-  margin-left: auto;
+.buy-card h2 {
+  font-size: 1.22rem;
   letter-spacing: -0.035em;
+  margin-bottom: 3px;
 }
-.credit-packs input {
-  border-radius: 50%;
-  width: 20px;
-  height: 20px;
+.buy-add {
+  margin-left: auto;
+  border: 1px solid var(--deep);
+  color: var(--deep);
+  border-radius: 10px;
+  font-size: 0.9rem;
+  font-weight: 600;
+  gap: 5px;
+  padding: 10px 14px;
 }
-.credit-packs input:checked {
-  border: 6px solid var(--teal);
-}
-.plan-summary {
-  margin-top: 36px;
-  background: var(--navy);
+.is-added .buy-add,
+.buy-add:hover {
+  background: var(--deep);
   color: white;
-  border-radius: 19px;
-  padding: 30px 33px;
 }
-.plan-summary p {
-  color: #dce9fa;
-  font-size: 1rem;
+.buy-options {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 12px;
+  margin: 20px 0 16px;
+}
+.buy-options.packs {
+  grid-template-columns: repeat(3, 1fr);
+}
+.buy-options button {
+  border: 1px solid var(--border);
+  text-align: left;
+  border-radius: 12px;
+  padding: 14px 16px;
+  display: grid;
+  gap: 5px;
+  font-size: 0.92rem;
+}
+.buy-options button:hover {
+  border-color: var(--teal);
+}
+.buy-options button[aria-pressed="true"] {
+  border-color: var(--deep);
+  box-shadow: inset 0 0 0 1px var(--deep);
+  background: #effbf8;
+  color: var(--deep);
+}
+.buy-options b:before {
+  content: "";
+  display: inline-block;
+  width: 12px;
+  height: 12px;
+  border: 1px solid #91a3b7;
+  border-radius: 50%;
+  margin-right: 8px;
+  vertical-align: middle;
+}
+.buy-options [aria-pressed="true"] b:before {
+  border: 4px solid var(--deep);
+  background: white;
+}
+.buy-options span,
+.buy-year,
+.buy-card small {
+  color: var(--body);
+  font-size: 0.84rem;
+  font-weight: 400;
+}
+.buy-year {
+  margin: 18px 0 0 56px;
+}
+.buy-card strong {
+  color: var(--ink);
+  font-size: 1.35rem;
+  letter-spacing: -0.04em;
+}
+.buy-controls,
+.buy-summary-head,
+.buy-balance,
+.buy-total {
+  justify-content: space-between;
+  flex-wrap: wrap;
+}
+.buy-controls,
+.buy-summary-head button,
+.buy-demo,
+.buy-quote {
+  font-size: 0.88rem;
+}
+.buy-terms {
+  background: #eef3f8;
+  padding: 4px;
+  border-radius: 10px;
+  display: flex;
+}
+.buy-terms button {
+  padding: 9px 12px;
+  color: var(--body);
+  font-weight: 550;
+  border-radius: 7px;
+}
+.buy-terms [aria-pressed="true"] {
+  background: white;
+  color: var(--navy);
+  box-shadow: 0 1px 4px #16295221;
+}
+.buy-controls input {
+  width: 76px;
+  padding: 9px;
+  margin-left: 4px;
+  border-radius: 8px;
+  border: 1px solid #cdd9e5;
+}
+#order-summary {
+  position: sticky;
+  top: calc(var(--header) + 18px);
+  box-shadow: 0 14px 40px #142d5009;
+}
+.buy-summary-head {
+  border-bottom: 1px solid var(--border);
+  padding-bottom: 16px;
+}
+.buy-summary-head button,
+.buy-demo {
+  color: var(--deep);
+  font-weight: 600;
+}
+.buy-demo:hover,
+.buy-summary-head button:hover {
+  text-decoration: underline;
+}
+.buy-empty {
+  text-align: center;
+  padding: 42px 0;
+}
+.buy-empty svg {
+  color: #8399ae;
+  margin: 0 auto 18px;
+}
+.buy-empty p,
+.buy-line p {
+  margin-top: 5px;
+}
+.buy-line {
+  align-items: start;
+  padding: 20px 0;
+  font-size: 0.94rem;
+  gap: 6px;
+}
+.buy-line + .buy-line {
+  border-top: 1px solid var(--border);
+}
+.buy-line > b {
+  margin-left: auto;
+  text-align: right;
+  white-space: nowrap;
+}
+.buy-line button {
+  color: var(--body);
+  padding: 2px;
+}
+.buy-line button:hover {
+  color: #b52c37;
+}
+.buy-card .buy-balance {
+  background: #effbf8;
+  color: var(--deep);
+  padding: 10px 12px;
+  border-radius: 8px;
+  margin-bottom: 18px;
+}
+.buy-total {
+  border-top: 1px solid var(--border);
+  padding: 20px 0;
+}
+#order-summary .button,
+.buy-demo {
+  width: 100%;
+}
+#order-summary .button + p {
+  text-align: center;
+  font-size: 0.83rem;
+  margin: 14px auto 20px;
+  max-width: 310px;
+}
+.buy-quote {
   margin-top: 8px;
 }
-.pricing-help {
-  justify-content: center;
-  margin-top: 35px;
+.buy-jump {
+  display: none;
 }
-.pricing-help p {
-  font-size: 1rem;
-}
-@media (max-width: 1020px) {
-  .plan-grid,
-  .credit-packs > div {
-    gap: 11px;
-  }
-  .plan {
-    padding: 22px 17px;
-  }
-  .plan-rate {
-    font-size: 1.3rem;
-  }
-  .plan-features,
-  .plan-sub {
-    font-size: 0.88rem;
-  }
-  .credit-packs label {
-    padding: 17px 15px;
-    gap: 10px;
-  }
-  .credit-packs strong {
-    font-size: 1.25rem;
-  }
-  .plan-grid input {
-    top: 21px;
-    right: 19px;
-  }
-  .plan-sub {
-    min-height: 41px;
-  }
-  .plan-rate {
-    margin-top: 13px;
-  }
-}
-@media (max-width: 850px) {
-  .plan-grid,
-  .credit-packs > div {
+@media (max-width: 960px) {
+  .buy-layout {
     grid-template-columns: 1fr;
-    gap: 14px;
   }
-  .pricing-page .shell {
-    max-width: 630px;
+  #order-summary {
+    position: static;
   }
-  .plan {
-    padding: 22px 24px;
-  }
-  .plan-sub {
-    min-height: 0;
-  }
-  .plan strong {
-    margin-top: 12px;
-    font-size: 1.35rem;
-  }
-  .plan-features {
-    gap: 8px;
-    padding-top: 14px;
-  }
-  .plan-rate {
-    margin-block: 15px;
-  }
-  .credit-packs label {
-    padding: 17px 22px;
-    gap: 14px;
-  }
-  .plan-summary {
-    padding: 25px;
-    align-items: flex-start;
-    flex-direction: column;
-    gap: 20px;
+  .buy-jump {
+    display: block;
+    position: sticky;
+    bottom: 10px;
+    background: var(--navy);
+    color: white;
+    padding: 15px;
+    border-radius: 12px;
+    box-shadow: 0 4px 12px #06265e20;
   }
 }
-@media (max-width: 620px) {
+@media (max-width: 600px) {
   .pricing-page {
-    padding: 42px 0 58px;
+    padding: 30px 0;
   }
-  .pricing-heading h1 {
-    font-size: 2.65rem;
-    margin: 20px 0 14px;
+  .buy-head {
+    display: grid;
+    grid-template-columns: auto 1fr auto;
+    gap: 8px;
   }
-  .pricing-heading p {
-    font-size: 1rem;
+  .buy-head .icon-tile {
+    width: 34px;
+    height: 34px;
+    border-radius: 9px;
   }
-  .plans-heading {
-    margin: 37px 0 15px;
+  .buy-head h2 {
+    font-size: 1.04rem;
   }
-  .plans-heading h2 {
-    font-size: 1.16rem;
+  .buy-head p,
+  .buy-card p {
+    font-size: 0.82rem;
   }
-  .plans-heading button {
-    font-size: 0.85rem;
-    max-width: 45%;
-    text-align: right;
+  .buy-add {
+    padding: 10px;
+    font-size: 0.8rem;
   }
-  .plan {
-    padding: 19px;
+  .buy-add svg,
+  .buy-options.packs b:before {
+    display: none;
   }
-  .plan .icon-tile {
-    width: 42px;
-    height: 42px;
+  .buy-options {
+    gap: 6px;
   }
-  .plan-grid input {
-    width: 24px;
-    height: 24px;
+  .buy-options button {
+    font-size: 0.81rem;
+    padding: 12px 8px;
   }
-  .credit-packs legend,
-  .plan-summary h2 {
-    font-size: 1.37rem;
+  .buy-options span,
+  .buy-options small {
+    font-size: 0.76rem;
   }
-  .credit-packs {
-    margin-top: 32px;
+  .buy-options span strong {
+    display: block;
   }
-  .credit-packs > div {
-    gap: 10px;
+  .buy-card strong {
+    font-size: 1.13rem;
   }
-  .plan-summary .button {
+  .buy-options.packs button {
+    text-align: center;
+    padding: 12px 2px;
+  }
+  .buy-year {
+    margin-left: 0;
+  }
+  .buy-terms {
     width: 100%;
   }
-  .pricing-help {
-    flex-direction: column;
-    text-align: center;
-    gap: 7px;
+  .buy-terms button {
+    flex: 1;
+  }
+  .buy-controls {
+    gap: 8px;
+  }
+  .buy-line {
+    font-size: 0.85rem;
+  }
+  .buy-line > b {
+    white-space: normal;
   }
 }

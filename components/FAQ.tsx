@@ -125,7 +125,7 @@ const topics: Topic[] = [
       {
         title: "How much do the CRM and counselling software cost?",
         answer:
-          "Both products are available by quote. Select the products you need on the pricing page and include your team size and requirements when requesting a quote.",
+          "CRM costs ₹499 per user per month, or ₹599 with the extension and 10 included credits. Choose three or six months of CRM access. Counselling Software starts at ₹19,999 per year.",
         link: ["/pricing/", "Build a plan"],
       },
       {

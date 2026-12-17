@@ -14,7 +14,7 @@ import {
 import { Icon } from "./Icon";
 import { allIds, contact, products, type ProductId } from "./catalog";
 
-type Enquiry = { kind: "demo" | "quote"; ids?: ProductId[]; pack?: string };
+type Enquiry = { kind: "demo" | "quote"; ids?: ProductId[]; orderLines?: string[] };
 const EnquiryContext = createContext<(options: Enquiry) => void>(() => {});
 export const useEnquiry = () => useContext(EnquiryContext);
 
@@ -45,13 +45,13 @@ function EnquiryDialog({ request, close }: { request: Enquiry; close: () => void
     e.preventDefault();
     if (!ids.length) return;
     const data = new FormData(e.currentTarget);
-    const list = products
-      .filter((p) => ids.includes(p.id))
-      .map((p) => p.name + (p.id === "extension" && request.pack ? " (" + request.pack + ")" : ""));
+    const list = products.filter((p) => ids.includes(p.id)).map((p) => p.name);
     const text = [
       "Hello Samvaad team,",
       "",
-      "I'd like " + (demo ? "a demo of " : "a quote for ") + list.join(", ") + ".",
+      request.orderLines
+        ? ["Please send me a quote for the following order.", ...request.orderLines].join("\n")
+        : "I'd like " + (demo ? "a demo of " : "a quote for ") + list.join(", ") + ".",
       "",
       "Name: " + String(data.get("name")).trim(),
       "Email: " + data.get("email"),
@@ -82,7 +82,8 @@ function EnquiryDialog({ request, close }: { request: Enquiry; close: () => void
         <h2 id="enquiry-title">{draft ? "Review your email" : title}</h2>
         <div hidden={!!draft}>
           <p>
-            Choose what you’re interested in. You’ll review the request before sending it from your email app.
+            {request.orderLines ? "Enter your contact details." : "Choose what you’re interested in."} You’ll
+            review the request before sending it from your email app.
           </p>
           <form onSubmit={prepare}>
             <div className="field-row">
@@ -122,19 +123,24 @@ function EnquiryDialog({ request, close }: { request: Enquiry; close: () => void
             </label>
             <fieldset>
               <legend>Products</legend>
-              {products.map((p) => (
-                <label className="interest" key={p.id}>
-                  <input
-                    type="checkbox"
-                    checked={ids.includes(p.id)}
-                    onChange={() =>
-                      setIds(ids.includes(p.id) ? ids.filter((i) => i !== p.id) : [...ids, p.id])
-                    }
-                  />
-                  {p.name}
-                  {p.id === "extension" && request.pack ? " · " + request.pack : ""}
-                </label>
-              ))}
+              {request.orderLines
+                ? request.orderLines.map((line) => (
+                    <p className="buy-quote" key={line}>
+                      {line}
+                    </p>
+                  ))
+                : products.map((p) => (
+                    <label className="interest" key={p.id}>
+                      <input
+                        type="checkbox"
+                        checked={ids.includes(p.id)}
+                        onChange={() =>
+                          setIds(ids.includes(p.id) ? ids.filter((i) => i !== p.id) : [...ids, p.id])
+                        }
+                      />
+                      {p.name}
+                    </label>
+                  ))}
             </fieldset>
             <label>
               {demo ? "Preferred demo time" : "Team size or requirements"} <span>(optional)</span>
